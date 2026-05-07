@@ -1,0 +1,819 @@
+<style>
+    :root {
+      --cia-red: #823034;
+      --cia-maroon: #6b282b;
+      --cia-burgundy: #3c1618;
+      --cia-mauve: #936264;
+      --cia-pale: #dcc6c7;
+      --cia-cream: #FAF6EE;
+      --cia-cream-warm: #f3eae1;
+      --cia-warm-gray: #8e8278;
+      --cia-cool-gray-11: #555659;
+      --cia-black: #373739;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--cia-red); text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+    input, select, textarea { font-family: inherit; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .container--narrow { max-width: 960px; }
+
+    .elementor-element[data-id="d264ce6"]{
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      background: var(--cia-burgundy);
+      overflow: hidden;
+      color: var(--cia-cream);
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAMgBkADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAAAQIAAwQFBgcI/8QAWxAAAQQBAgMGAgYHAgYCAAILAQACAxEEEiExBRMiQVFhcYEGFCMykaEHFTNCUrHB0VPwYnLh8RYkQ1WSstIIJTRDU1RjcoOUtv/EABoBAQEBAQEBAQAAAAAAAAAAAAEAAgMEBQb/xAA1EQEAAgIBAwIFAgUDAwUAAAAAAQIRAyExEgRBE1FhcYEikQUyobHBI1Lw8RTR4SQzQmKC/9oADAMBAAIRAxEAPwD7VuRuf+VaORQc3Hi6RysjY3m57g0ffyVH1XF3Rw1uZNJ/sM8QPqVkzx2cn+RPI3lIOL4+2c9j3H6mC9o91Mfx3D1aMaPOyD+WHEefxHNNTm6vmO8bYxwsf+VGfFJW9rXPNDhVycifaoFG9rvxOlSSb0+dofe1+pZSf2Pg7gPESyGl8WXsOPxXMm/Iu+ix3ax5jPzGTtY54lXOPa8e5XuWg7N+gj4SyMmNubn5GTKPuYWGHSn0aS+yvXl9N8E5w+zwOIxOPWUSNI/4U/Z21XL+JNfxZyeXPFW3OY7yK3rOf45+G+IYULuHtrdGXCXhBYRy1aTVEdCBuNivD8O+kSL3mzcXIZX0o5HMYPIFeqnxztpmVa49V+lXyaP4xEwd/MhqTd02HnuwajzGjqB+Lu5SR/HmU+UMZmRDQOqSVjB6APvT5sm4l5K/EqB8kxAYcdoJxpNZ5BzaPyqzfyUBYjf1AEjmA0qMuJG3i0G/Mn+SVyEzNYmqsGo2ImIp48/2Iyf6KzHlnaZcjFjFkBjTI4j+oQV6kqSvESDTalEuP8AvHyUmkHBHpaQNYJtFbI3UUk6QO0eqQTGvEgaSdJtXoKYrZB0hM7BaglyTQATQB6ofujYpu9KOyB6gd0ANIM+9X4f2KCoO40fwQHB1aWPb/9k=');
+      background-size: cover;
+      background-position: center 40%;
+      opacity: 0.8;
+    }
+    .hero__scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(100deg,
+          rgba(60, 22, 24, 0.92) 0%,
+          rgba(60, 22, 24, 0.78) 38%,
+          rgba(60, 22, 24, 0.35) 72%,
+          rgba(60, 22, 24, 0.15) 100%);
+    }
+    .hero__inner {
+      position: relative;
+      padding: 72px 0 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .hero__kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--cia-pale);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--cia-pale);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero__title {
+      font-size: clamp(36px, 4.8vw, 58px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.25s forwards;
+    }
+    .hero__title em {
+      font-style: normal;
+      color: var(--cia-pale);
+      display: block;
+    }
+    .hero__sub {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(250, 246, 238, 0.92);
+      max-width: 540px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero__bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 36px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s forwards;
+    }
+    .hero__bullets li {
+      padding: 10px 0 10px 28px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(250, 246, 238, 0.95);
+      position: relative;
+      border-top: 1px solid rgba(220, 198, 199, 0.18);
+    }
+    .hero__bullets li:first-child { border-top: none; }
+    .hero__bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 14px;
+      height: 2px;
+      background: var(--cia-pale);
+    }
+
+    /* ===== FORM CARD ===== */
+    .form-card {
+      position: relative;
+      background: var(--cia-cream);
+      color: var(--cia-burgundy);
+      padding: 36px 34px 30px;
+      border-radius: 4px;
+      box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: 34px;
+      width: 48px; height: 4px;
+      background: var(--cia-red);
+    }
+    .form-card__eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cia-red);
+      margin-bottom: 10px;
+    }
+    .form-card__title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--cia-burgundy);
+      margin-bottom: 8px;
+    }
+    .form-card__sub {
+      font-size: 13px;
+      color: var(--cia-cool-gray-11);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .form-submit {
+      width: 100%;
+      background: var(--cia-red);
+      color: var(--cia-cream);
+      padding: 16px 20px;
+      border-radius: 2px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s ease;
+      margin-top: 6px;
+    }
+    .form-submit:hover { background: var(--cia-maroon); }
+    .form-submit .arrow { transition: transform 0.3s ease; font-size: 18px; }
+    .form-submit:hover .arrow { transform: translateX(4px); }
+    .form-card__privacy {
+      font-size: 11.5px;
+      color: var(--cia-warm-gray);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ===== FIDUCIARY RIBBON ===== */
+    .fiduciary {
+      background: var(--cia-red);
+      color: var(--cia-cream);
+      padding: 22px 24px;
+    }
+    .fiduciary__inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .fiduciary__item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .fiduciary__icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--cia-cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fiduciary__icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--cia-cream);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fiduciary__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .fiduciary__label {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cia-cream);
+    }
+    .fiduciary__desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cia-pale);
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+    }
+    .fiduciary__divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(250, 246, 238, 0.3);
+    }
+
+    /* ===== TRUST BAR ===== */
+    .trust-bar {
+      background: var(--cia-cream);
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(131, 48, 52, 0.1);
+    }
+    .trust-bar__inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      align-items: center;
+    }
+    .trust-stat {
+      text-align: center;
+      padding: 0 10px;
+      border-right: 1px solid rgba(131, 48, 52, 0.14);
+    }
+    .trust-stat:last-child { border-right: none; }
+    .trust-stat__num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--cia-red);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .trust-stat__label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cia-cool-gray-11);
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+    .trust-bar__note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cia-warm-gray);
+    }
+
+    /* ===== AS FEATURED IN ===== */
+    .featured {
+      background: var(--cia-cream-warm);
+      padding: 30px 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(131, 48, 52, 0.08);
+    }
+    .featured__label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cia-warm-gray);
+      margin-bottom: 18px;
+    }
+    .featured .featured__logos-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 42px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .featured .e-con.e-child {
+      flex: 0 0 auto;
+      width: auto !important;
+      max-width: none !important;
+    }
+    .featured .e-con.e-child > .e-con-inner {
+      display: block;
+    }
+    .featured .elementor-widget-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .featured .elementor-widget-container img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: 36px;
+      object-fit: contain;
+      opacity: 0.78;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section { padding: 100px 0; }
+    .section--cream { background: var(--cia-cream); }
+    .section--warm { background: var(--cia-cream-warm); }
+    .section--burgundy { background: var(--cia-burgundy); color: var(--cia-cream); }
+
+    .section__intro {
+      max-width: 720px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--cia-red);
+      margin-bottom: 14px;
+    }
+    .section--burgundy .eyebrow { color: var(--cia-pale); }
+
+    .section__title {
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--cia-burgundy);
+      margin-bottom: 16px;
+    }
+    .section--burgundy .section__title { color: var(--cia-cream); }
+
+    .section__lede {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--cia-cool-gray-11);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .section--burgundy .section__lede { color: rgba(250, 246, 238, 0.85); }
+
+    /* ===== PILLARS ===== */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pillar {
+      background: var(--cia-cream);
+      border: 1px solid rgba(131, 48, 52, 0.12);
+      padding: 36px 28px;
+      border-radius: 2px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pillar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px -15px rgba(60, 22, 24, 0.2);
+    }
+    .pillar__num {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--cia-red);
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .pillar__num .unit {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cia-mauve);
+      display: block;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    .pillar__title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--cia-burgundy);
+      margin-bottom: 12px;
+    }
+    .pillar__body {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--cia-cool-gray-11);
+    }
+
+    /* ===== QUOTE ===== */
+    .quote-section {
+      background: var(--cia-cream-warm);
+      padding: 90px 0;
+    }
+    .quote {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .quote__mark {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 80px;
+      line-height: 1;
+      color: var(--cia-red);
+      margin-bottom: 10px;
+      opacity: 0.5;
+    }
+    .quote__text {
+      font-size: clamp(20px, 2.2vw, 27px);
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--cia-burgundy);
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+    .quote__attr {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cia-red);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .quote__attr-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cia-cool-gray-11);
+      letter-spacing: 0.02em;
+      text-transform: none;
+      margin-top: 4px;
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      padding: 100px 0;
+      text-align: center;
+      background: var(--cia-red);
+      color: var(--cia-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -10%;
+      width: 120%; height: 180%;
+      background: radial-gradient(ellipse at center, rgba(60, 22, 24, 0.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .final-cta__inner { position: relative; }
+    .final-cta .eyebrow { color: var(--cia-pale); }
+    .final-cta__title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      color: var(--cia-cream);
+    }
+    .final-cta__sub {
+      font-size: 17px;
+      line-height: 1.5;
+      max-width: 540px;
+      margin: 0 auto 32px;
+      color: rgba(250, 246, 238, 0.9);
+    }
+    .btn-cream {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--cia-cream);
+      color: var(--cia-red);
+      padding: 18px 30px;
+      border-radius: 2px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+    .btn-cream:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.25);
+      color: var(--cia-red);
+    }
+    .btn-cream .arrow { transition: transform 0.3s ease; }
+    .btn-cream:hover .arrow { transform: translateX(4px); }
+    .final-cta__caveat {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--cia-pale);
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 54px 0 70px;
+      }
+      .form-card { max-width: 460px; }
+      .trust-bar__inner { grid-template-columns: repeat(2, 1fr); gap: 24px 0; }
+      .trust-stat:nth-child(2) { border-right: none; }
+      .trust-stat { padding: 8px 0; }
+      .pillars { grid-template-columns: 1fr; gap: 18px; }
+      .section { padding: 64px 0; }
+      .final-cta, .quote-section { padding: 64px 0; }
+      .fiduciary__inner { gap: 24px; }
+      .fiduciary__divider { display: none; }
+    }
+    @media (max-width: 500px) {
+      .trust-bar__inner { grid-template-columns: 1fr; }
+      .trust-stat { border-right: none !important; border-bottom: 1px solid rgba(131, 48, 52, 0.14); padding: 16px 0; }
+      .trust-stat:last-child { border-bottom: none; }
+      .featured .featured__logos-row {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 12px 24px;
+      }
+      .featured .elementor-widget-container img { height: 30px; }
+      .form-card { padding: 28px 22px 24px; }
+      .section { padding: 50px 0; }
+      .fiduciary { padding: 18px 16px; }
+      .fiduciary__label { font-size: 13px; }
+      .fiduciary__desc { font-size: 11px; }
+    }
+  </style>
+
+
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__scrim"></div>
+    <div class="container">
+      <div class="hero__inner">
+        <div>
+          <span class="hero__kicker">Fee-Only Retirement Planning</span>
+          <h1 class="hero__title">
+            Plan your retirement journey.
+            <em>Invest for tomorrow.</em>
+          </h1>
+          <p class="hero__sub">
+            You&rsquo;ve worked for these moments &mdash; now live them.
+            Schedule a complimentary consultation with a fee-only fiduciary
+            advisor and get a clear, personalized look at your retirement
+            trajectory.
+          </p>
+          <ul class="hero__bullets">
+            <li>Personalized investment management built around your goals</li>
+            <li>Strategies designed to support sustainable retirement income</li>
+            <li>Tax-aware planning that helps you keep more of what you&rsquo;ve earned</li>
+          </ul>
+          <a href="#schedule" class="btn-cream" style="background:var(--cia-cream); color:var(--cia-red);">
+            Schedule a Consultation Today
+            <span class="arrow">&rsaquo;</span>
+          </a>
+        </div>
+
+        <div class="form-card" id="schedule">
+          <div class="form-card__eyebrow">Schedule a Consultation</div>
+          <h2 class="form-card__title">Plan your retirement journey &mdash; today.</h2>
+          <p class="form-card__sub">
+            Start with a 15-minute, no-obligation intro call. We&rsquo;ll
+            understand where you stand, then match you with a fee-only
+            fiduciary advisor for your complimentary retirement review.
+          </p>
+
+          <div id="schedule-form-target"></div>
+
+          <p class="form-card__privacy">
+            Your information stays private. We do not sell or share contact details, <a href="https://www.yourwealth.com/privacy-policy/">unless specified here</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fiduciary" aria-label="Fee-only fiduciary advisors">
+    <div class="fiduciary__inner">
+      <div class="fiduciary__item">
+        <div class="fiduciary__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6c0 5-3.5 9-9 10-5.5-1-9-5-9-10V6l9-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="fiduciary__text">
+          <span class="fiduciary__label">Fiduciary Advisors</span>
+          <span class="fiduciary__desc">Legally bound to put your interests first</span>
+        </div>
+      </div>
+      <div class="fiduciary__divider" aria-hidden="true"></div>
+      <div class="fiduciary__item">
+        <div class="fiduciary__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M12 3v18"/><path d="M7 8h10"/><path d="M5 14c0-3 3-5 7-5s7 2 7 5"/></svg>
+        </div>
+        <div class="fiduciary__text">
+          <span class="fiduciary__label">Fee-Only Model</span>
+          <span class="fiduciary__desc">No commissions. No hidden product sales.</span>
+        </div>
+      </div>
+      <div class="fiduciary__divider" aria-hidden="true"></div>
+      <div class="fiduciary__item">
+        <div class="fiduciary__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        </div>
+        <div class="fiduciary__text">
+          <span class="fiduciary__label">SEC-Registered RIA</span>
+          <span class="fiduciary__desc">Independent, transparent, accountable</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-bar__inner">
+        <div class="trust-stat">
+          <div class="trust-stat__num">$8.1B</div>
+          <div class="trust-stat__label">Assets under<br>management</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat__num">1996</div>
+          <div class="trust-stat__label">Serving families for<br>nearly 30 years as an RIA</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat__num">110+</div>
+          <div class="trust-stat__label">Team members including<br>CFP&reg;, CFA, and CPA pros</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat__num">5</div>
+          <div class="trust-stat__label">Office locations<br>across the U.S.</div>
+        </div>
+      </div>
+      <p class="trust-bar__note">As of December 31, 2025</p>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container">
+      <div class="featured__label">As Featured In</div>
+      <div class="e-con-inner featured__logos-row">
+        <div class="elementor-element e-flex e-con-boxed e-con e-child">
+          <div class="e-con-inner">
+            <div class="elementor-widget elementor-widget-image">
+              <div class="elementor-widget-container">
+                <img decoding="async" width="255" height="64" src="https://www.yourwealth.com/wp-content/uploads/2024/03/forbes.png" alt="Forbes">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="elementor-element e-flex e-con-boxed e-con e-child">
+          <div class="e-con-inner">
+            <div class="elementor-widget elementor-widget-image">
+              <div class="elementor-widget-container">
+                <img decoding="async" width="97" height="64" src="https://www.yourwealth.com/wp-content/uploads/2024/03/wsj.png" alt="The Wall Street Journal">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="elementor-element e-flex e-con-boxed e-con e-child">
+          <div class="e-con-inner">
+            <div class="elementor-widget elementor-widget-image">
+              <div class="elementor-widget-container">
+                <img decoding="async" width="107" height="64" src="https://www.yourwealth.com/wp-content/uploads/2024/03/the_atlanta_journal_constitution.png" alt="The Atlanta Journal-Constitution">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="elementor-element e-flex e-con-boxed e-con e-child">
+          <div class="e-con-inner">
+            <div class="elementor-widget elementor-widget-image">
+              <div class="elementor-widget-container">
+                <img decoding="async" width="132" height="64" src="https://www.yourwealth.com/wp-content/uploads/2024/03/readers_digest.png" alt="Reader's Digest">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="elementor-element e-flex e-con-boxed e-con e-child">
+          <div class="e-con-inner">
+            <div class="elementor-widget elementor-widget-image">
+              <div class="elementor-widget-container">
+                <img decoding="async" width="271" height="64" src="https://www.yourwealth.com/wp-content/uploads/2024/03/barrons.png" alt="Barron's">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container container--narrow">
+      <div class="section__intro">
+        <span class="eyebrow">Personalized Investment Management</span>
+        <h2 class="section__title">A retirement plan built around your life.</h2>
+        <p class="section__lede">
+          CIA strives to provide personalized investment management to meet your
+          goals &mdash; not a one-size-fits-all template. Every plan we build
+          rests on three things our research shows the happiest retirees have
+          in common.
+        </p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar__num">5+<span class="unit">Core Pursuits</span></div>
+          <h3 class="pillar__title">Passions, not just portfolios</h3>
+          <p class="pillar__body">
+            The happiest retirees have an average of 5 or more activities they genuinely
+            love: travel, grandkids, golf, volunteering. They build a life
+            around what energizes them. We build the plan to help fund it.
+          </p>
+        </article>
+        <article class="pillar">
+          <div class="pillar__num">4+<span class="unit">Close Friends</span></div>
+          <h3 class="pillar__title">Connection over isolation</h3>
+          <p class="pillar__body">
+            Three close friendships. Time with family. A community you show up
+            for. Friendships aren&rsquo;t optional in retirement; they&rsquo;re
+            a better happiness currency than money alone.
+          </p>
+        </article>
+        <article class="pillar">
+          <div class="pillar__num">1<span class="unit">Plan That Works</span></div>
+          <h3 class="pillar__title">Clarity over guesswork</h3>
+          <p class="pillar__body">
+            Multiple income streams. Tax-smart withdrawals. A mortgage path.
+            A strategy that keeps pace with inflation. A well-constructed plan
+            can help increase confidence, allowing you to focus on what matters most.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="container">
+      <blockquote class="quote">
+        <div class="quote__mark">&ldquo;</div>
+        <p class="quote__text">
+          We started this firm to help families invest for tomorrow and retire
+          happy. Nearly 30 years later, every conversation typically still
+          starts the same way &mdash; with your goals, your life, and what
+          financial confidence would actually mean for you.
+        </p>
+        <div class="quote__attr">
+          Capital Investment Advisors
+          <span class="quote__attr-sub">Fee-only fiduciary planning since 1996</span>
+        </div>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container final-cta__inner">
+      <span class="eyebrow">Ready When You Are</span>
+      <h2 class="final-cta__title">Plan your retirement journey.<br>Schedule a consultation today.</h2>
+      <p class="final-cta__sub">
+        Fifteen minutes. Zero commitment. A clearer picture of what&rsquo;s possible &mdash;
+        and a fee-only fiduciary in your corner.
+      </p>
+      <a href="#schedule" class="btn-cream">
+        Schedule a Consultation Today
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <p class="final-cta__caveat">Complimentary. No obligation.</p>
+    </div>
+  </section>
